@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merlin Widget — Interactive Demo</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0a0a0a;
+      color: #e2e8f0;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .header {
+      background: #111;
+      border-bottom: 1px solid #222;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .header-brand { display: flex; align-items: center; gap: 10px; }
+    .header-brand .logo {
+      width: 32px; height: 32px;
+      background: linear-gradient(135deg, #3ecf8e, #22c55e);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+    .header-brand h1 { font-size: 18px; font-weight: 700; }
+    .header-brand span { font-size: 12px; color: #64748b; }
+    .header-cta a {
+      background: #3ecf8e;
+      color: #000;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* Controls */
+    .controls {
+      background: #111;
+      border-bottom: 1px solid #1a1a1a;
+      padding: 16px 24px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .controls label {
+      font-size: 12px;
+      color: #64748b;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .controls select, .controls input[type="color"] {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .controls input[type="color"] {
+      padding: 4px;
+      width: 48px;
+      height: 36px;
+      border-radius: 6px;
+    }
+    .controls .theme-toggle {
+      display: flex;
+      gap: 8px;
+    }
+    .controls .theme-btn {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #94a3b8;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .controls .theme-btn.active {
+      background: #3ecf8e;
+      border-color: #3ecf8e;
+      color: #000;
+      font-weight: 600;
+    }
+
+    /* Code snippet */
+    .code-section {
+      background: #0d1117;
+      border-bottom: 1px solid #1a1a1a;
+      padding: 16px 24px;
+    }
+    .code-section h3 {
+      font-size: 12px;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+    .code-block {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 13px;
+      color: #79c0ff;
+      overflow-x: auto;
+      white-space: nowrap;
+      position: relative;
+    }
+    .code-block .copy-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #21262d;
+      border: 1px solid #30363d;
+      color: #8b949e;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .code-block .copy-btn:hover { background: #30363d; color: #e2e8f0; }
+
+    /* Demo frame */
+    .demo-section {
+      padding: 24px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .demo-section h2 {
+      font-size: 16px;
+      color: #94a3b8;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .demo-section h2 span { color: #3ecf8e; }
+    #widget-frame {
+      width: 100%;
+      height: 820px;
+      border: 2px solid #3ecf8e;
+      border-radius: 12px;
+      display: block;
+      transition: border-color 0.3s;
+    }
+
+    /* Industries grid */
+    .industries-section {
+      padding: 40px 24px;
+      max-width: 960px;
+      margin: 0 auto;
+      border-top: 1px solid #1a1a1a;
+    }
+    .industries-section h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .industries-section p { color: #64748b; margin-bottom: 24px; }
+    .industries-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .industry-card {
+      background: #111;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .industry-card:hover, .industry-card.active {
+      border-color: #3ecf8e;
+      background: rgba(62,207,142,0.05);
+    }
+    .industry-card .icon { font-size: 24px; margin-bottom: 8px; }
+    .industry-card h3 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .industry-card p { font-size: 12px; color: #64748b; }
+    .industry-card .savings { font-size: 13px; color: #3ecf8e; font-weight: 600; margin-top: 6px; }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 40px 24px;
+      border-top: 1px solid #1a1a1a;
+      color: #475569;
+      font-size: 14px;
+    }
+    .footer a { color: #3ecf8e; text-decoration: none; }
+    .footer .cta-big {
+      margin-bottom: 16px;
+    }
+    .footer .cta-big a {
+      background: #3ecf8e;
+      color: #000;
+      padding: 14px 32px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-brand">
+      <div class="logo">⚡</div>
+      <div>
+        <h1>Merlin Widget</h1>
+        <span>Embeddable BESS + Solar Calculator</span>
+      </div>
+    </div>
+    <div class="header-cta">
+      <a href="https://merlinenergy.net/widget" target="_blank">Get Free Embed →</a>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <div>
+      <label>Industry</label>
+      <select id="industry-select" onchange="updateWidget()">
+        <option value="hotel">🏨 Hotel</option>
+        <option value="carwash">🚗 Car Wash</option>
+        <option value="hospital">🏥 Hospital</option>
+        <option value="apartment">🏢 Apartment</option>
+        <option value="datacenter">🖥️ Data Center</option>
+        <option value="manufacturing">🏭 Manufacturing</option>
+        <option value="school">🏫 School</option>
+        <option value="retail">🛒 Retail</option>
+      </select>
+    </div>
+    <div>
+      <label>Brand Color</label>
+      <input type="color" id="color-picker" value="#3ecf8e" onchange="updateWidget()" />
+    </div>
+    <div>
+      <label>Theme</label>
+      <div class="theme-toggle">
+        <button class="theme-btn active" onclick="setTheme('light', this)">☀️ Light</button>
+        <button class="theme-btn" onclick="setTheme('dark', this)">🌙 Dark</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Code snippet -->
+  <div class="code-section">
+    <h3>📋 Your Embed Code</h3>
+    <div class="code-block" id="code-display">
+      &lt;iframe src="https://merlinenergy.net/v8?industry=hotel&amp;color=3ecf8e&amp;theme=light" ...&gt;&lt;/iframe&gt;
+      <button class="copy-btn" onclick="copyCode()">Copy</button>
+    </div>
+  </div>
+
+  <!-- Demo Frame -->
+  <div class="demo-section">
+    <h2>Live Preview — <span id="industry-label">Hotel</span> Calculator</h2>
+    <iframe
+      id="widget-frame"
+      src="https://merlinenergy.net/v8?industry=hotel&color=3ecf8e&theme=light"
+      frameborder="0"
+      allow="geolocation"
+      title="Merlin Energy Savings Calculator"
+    ></iframe>
+  </div>
+
+  <!-- Industries -->
+  <div class="industries-section">
+    <h2>Supported Industries</h2>
+    <p>Click any industry to load its specialized calculator in the demo above.</p>
+    <div class="industries-grid">
+      <div class="industry-card active" onclick="switchIndustry('hotel', '🏨', 'Hotel', this)">
+        <div class="icon">🏨</div>
+        <h3>Hotel</h3>
+        <p>200-room midscale property</p>
+        <div class="savings">$180K–$320K/yr</div>
+      </div>
+      <div class="industry-card" onclick="switchIndustry('carwash', '🚗', 'Car Wash', this)">
+        <div class="icon">🚗</div>
+        <h3>Car Wash</h3>
+        <p>Express tunnel operation</p>
+        <div class="savings">$85K–$160K/yr</div>
+      </div>
+      <div class="industry-card" onclick="switchIndustry('hospital', '🏥', 'Hospital', this)">
+        <div class="icon">🏥</div>
+        <h3>Hospital</h3>
+        <p>Regional medical center</p>
+        <div class="savings">$380K–$750K/yr</div>
+      </div>
+      <div class="industry-card" onclick="switchIndustry('apartment', '🏢', 'Apartment', this)">
+        <div class="icon">🏢</div>
+        <h3>Apartment</h3>
+        <p>200-unit complex</p>
+        <div class="savings">$120K–$210K/yr</div>
+      </div>
+      <div class="industry-card" onclick="switchIndustry('datacenter', '🖥️', 'Data Center', this)">
+        <div class="icon">🖥️</div>
+        <h3>Data Center</h3>
+        <p>Edge or hyperscale</p>
+        <div class="savings">$500K–$2.1M/yr</div>
+      </div>
+      <div class="industry-card" onclick="switchIndustry('manufacturing', '🏭', 'Manufacturing', this)">
+        <div class="icon">🏭</div>
+        <h3>Manufacturing</h3>
+        <p>Industrial facility</p>
+        <div class="savings">$250K–$900K/yr</div>
+      </div>
+      <div class="industry-card" onclick="switchIndustry('school', '🏫', 'School', this)">
+        <div class="icon">🏫</div>
+        <h3>School</h3>
+        <p>K-12 or university</p>
+        <div class="savings">$95K–$280K/yr</div>
+      </div>
+      <div class="industry-card" onclick="switchIndustry('retail', '🛒', 'Retail', this)">
+        <div class="icon">🛒</div>
+        <h3>Retail</h3>
+        <p>Big box or strip mall</p>
+        <div class="savings">$140K–$380K/yr</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="cta-big">
+      <a href="https://merlinenergy.net/widget" target="_blank">Get Your Free Embed Code →</a>
+    </div>
+    <p>
+      Built by <a href="https://merlinenergy.net" target="_blank">Merlin Energy</a> · 
+      <a href="https://github.com/ugobe007/merlin-widget" target="_blank">GitHub</a> · 
+      MIT License
+    </p>
+  </div>
+
+  <script>
+    let currentTheme = 'light';
+
+    function getColor() {
+      return document.getElementById('color-picker').value.replace('#', '');
+    }
+
+    function getIndustry() {
+      return document.getElementById('industry-select').value;
+    }
+
+    function buildUrl() {
+      return `https://merlinenergy.net/v8?industry=${getIndustry()}&color=${getColor()}&theme=${currentTheme}`;
+    }
+
+    function updateWidget() {
+      const url = buildUrl();
+      document.getElementById('widget-frame').src = url;
+      document.getElementById('widget-frame').style.borderColor = '#' + getColor();
+      updateCodeDisplay();
+    }
+
+    function setTheme(theme, btn) {
+      currentTheme = theme;
+      document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      updateWidget();
+    }
+
+    function switchIndustry(id, icon, name, card) {
+      document.getElementById('industry-select').value = id;
+      document.getElementById('industry-label').textContent = icon + ' ' + name;
+      document.querySelectorAll('.industry-card').forEach(c => c.classList.remove('active'));
+      card.classList.add('active');
+      updateWidget();
+    }
+
+    function updateCodeDisplay() {
+      const url = buildUrl();
+      document.getElementById('code-display').innerHTML = `&lt;iframe<br>&nbsp;&nbsp;src="<span style="color:#79c0ff">${url}</span>"<br>&nbsp;&nbsp;width="100%" height="820"<br>&nbsp;&nbsp;frameborder="0" style="border-radius:12px"<br>&gt;&lt;/iframe&gt;<button class="copy-btn" onclick="copyCode()">Copy</button>`;
+    }
+
+    function copyCode() {
+      const url = buildUrl();
+      const code = `<iframe\n  src="${url}"\n  width="100%"\n  height="820"\n  frameborder="0"\n  style="border-radius: 12px; border: 2px solid #${getColor()};"\n  title="Merlin Energy Savings Calculator"\n></iframe>`;
+      navigator.clipboard.writeText(code).then(() => {
+        document.querySelector('.copy-btn').textContent = '✓ Copied!';
+        setTimeout(() => { document.querySelector('.copy-btn').textContent = 'Copy'; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

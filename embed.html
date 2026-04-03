@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merlin Energy Savings Calculator</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f8fafc; }
+    .merlin-wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .merlin-header {
+      text-align: center;
+      padding: 24px 0 16px;
+    }
+    .merlin-header h2 {
+      font-size: 22px;
+      color: #1e293b;
+      margin-bottom: 6px;
+    }
+    .merlin-header p {
+      font-size: 14px;
+      color: #64748b;
+    }
+    .merlin-frame {
+      width: 100%;
+      height: 820px;
+      border: 2px solid #3ecf8e;
+      border-radius: 12px;
+      display: block;
+      box-shadow: 0 4px 24px rgba(62,207,142,0.15);
+    }
+    .merlin-footer {
+      text-align: center;
+      padding: 12px 0;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .merlin-footer a { color: #3ecf8e; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <div class="merlin-wrapper">
+    <div class="merlin-header">
+      <h2>⚡ Energy Savings Calculator</h2>
+      <p>Powered by Merlin TrueQuote™ — NREL-verified pricing, IRA 2022 tax credits included</p>
+    </div>
+
+    <!--
+      ✅ CUSTOMIZE THIS:
+      Change `industry` to: hotel | carwash | hospital | apartment | datacenter | manufacturing | school | retail
+      Change `color` to your brand hex (without #)
+      Change `theme` to: light | dark
+    -->
+    <iframe
+      src="https://merlinenergy.net/v8?industry=hotel&color=3ecf8e&theme=light"
+      class="merlin-frame"
+      frameborder="0"
+      allow="geolocation"
+      title="Merlin Energy Savings Calculator"
+      loading="lazy"
+    ></iframe>
+
+    <div class="merlin-footer">
+      Powered by <a href="https://merlinenergy.net" target="_blank">Merlin Energy</a> · 
+      <a href="https://merlinenergy.net/widget" target="_blank">Get your free embed →</a>
+    </div>
+  </div>
+
+</body>
+</html>

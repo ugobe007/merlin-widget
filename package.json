@@ -1,0 +1,53 @@
+{
+  "name": "@merlin-energy/widget",
+  "version": "1.0.0",
+  "description": "Embeddable BESS + Solar savings calculator for hotel, healthcare, commercial real estate, and industrial websites. Powered by Merlin TrueQuote™.",
+  "main": "dist/embed.js",
+  "module": "dist/embed.esm.js",
+  "types": "src/types.ts",
+  "files": [
+    "dist/",
+    "src/",
+    "embed.html",
+    "INDUSTRIES.md",
+    "README.md"
+  ],
+  "keywords": [
+    "energy",
+    "bess",
+    "battery",
+    "solar",
+    "savings",
+    "calculator",
+    "embed",
+    "widget",
+    "hotel",
+    "hospital",
+    "commercial",
+    "ira",
+    "tax-credit",
+    "merlin",
+    "truequote"
+  ],
+  "author": "Merlin Energy <hello@merlinenergy.net> (https://merlinenergy.net)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ugobe007/merlin-widget.git"
+  },
+  "homepage": "https://merlinenergy.net/widget",
+  "bugs": {
+    "url": "https://github.com/ugobe007/merlin-widget/issues"
+  },
+  "peerDependencies": {
+    "react": ">=17.0.0",
+    "react-dom": ">=17.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": { "optional": true },
+    "react-dom": { "optional": true }
+  },
+  "scripts": {
+    "demo": "open demo/index.html"
+  }
+}
